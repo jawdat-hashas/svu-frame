@@ -1,0 +1,1100 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SVU | ACADEMIC FUTURISM TERMINAL</title>
+    <link
+      crossorigin="anonymous"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Hanken+Grotesk:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        important: true,
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "var(--tertiary-fixed-dim)",
+              outline: "var(--outline)",
+              "inverse-surface": "var(--inverse-surface)",
+              "primary-fixed": "var(--primary-fixed)",
+              "on-tertiary-container": "var(--on-tertiary-container)",
+              "surface-bright": "var(--surface-bright)",
+              "surface-container-high": "var(--surface-container-high)",
+              "surface-dim": "var(--surface-dim)",
+              "on-secondary": "var(--on-secondary)",
+              "on-primary": "var(--on-primary)",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "secondary-fixed": "var(--secondary-fixed)",
+              "tertiary-container": "var(--tertiary-container)",
+              background: "var(--bg)",
+              "on-tertiary": "var(--on-tertiary)",
+              "on-background": "var(--on-bg)",
+              "inverse-primary": "var(--inverse-primary)",
+              "surface-container": "var(--surface-container)",
+              "secondary-fixed-dim": "var(--secondary-fixed-dim)",
+              "surface-variant": "var(--surface-variant)",
+              "surface-tint": "var(--surface-tint)",
+              "on-tertiary-fixed-variant": "var(--on-tertiary-fixed-variant)",
+              "surface-container-highest": "var(--surface-container-highest)",
+              "inverse-on-surface": "var(--inverse-on-surface)",
+              tertiary: "var(--tertiary)",
+              "outline-variant": "var(--outline-variant)",
+              "on-primary-container": "var(--on-primary-container)",
+              surface: "var(--surface)",
+              "primary-container": "var(--primary-container)",
+              "on-error-container": "var(--on-error-container)",
+              "on-secondary-fixed-variant": "var(--on-secondary-fixed-variant)",
+              "on-primary-fixed-variant": "var(--on-primary-fixed-variant)",
+              "tertiary-fixed": "var(--tertiary-fixed)",
+              "on-surface": "var(--on-surface)",
+              "primary-fixed-dim": "var(--primary-fixed-dim)",
+              "surface-container-low": "var(--surface-container-low)",
+              error: "var(--error)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "on-secondary-container": "var(--on-secondary-container)",
+              "on-primary-fixed": "var(--on-primary-fixed)",
+              secondary: "var(--secondary)",
+              "on-error": "var(--on-error)",
+              primary: "var(--primary)",
+              "error-container": "var(--error-container)",
+              "on-secondary-fixed": "var(--on-secondary-fixed)",
+              "on-tertiary-fixed": "var(--on-tertiary-fixed)",
+              "secondary-container": "var(--secondary-container)",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "grid-columns": "12",
+              gutter: "24px",
+              unit: "4px",
+              "margin-desktop": "64px",
+              "margin-mobile": "16px",
+            },
+            fontFamily: {
+              "body-lg": ["Hanken Grotesk"],
+              "headline-lg": ["Space Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "headline-xl": ["Space Grotesk"],
+              "body-md": ["Hanken Grotesk"],
+              "academic-metadata": ["JetBrains Mono"],
+              "label-mono": ["JetBrains Mono"],
+              headline: ["Space Grotesk"],
+              display: ["Space Grotesk"],
+            },
+            fontSize: {
+              "headline-xl": [
+                "48px",
+                { lineHeight: "1.1", letterSpacing: "-0.02em" },
+              ],
+              "headline-lg": ["32px", { lineHeight: "1.2" }],
+              "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+              "body-lg": ["18px", { lineHeight: "1.6" }],
+              "body-md": ["16px", { lineHeight: "1.6" }],
+              "label-mono": [
+                "14px",
+                { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" },
+              ],
+              "academic-metadata": ["12px", { lineHeight: "1.4" }],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./assets/css/index-style.css">
+    <style>
+      
+    </style>
+    
+  </head>
+  <body
+    class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed scroll-smooth scanline"
+  >
+    <!-- TopNavBar -->
+    <header
+      id="mainNavbar"
+      class="navbar-svu fixed top-0 w-100 z-50 d-flex align-items-center justify-content-between bg-background/80 backdrop-blur-xl border-bottom border-outline-variant px-margin-desktop"
+      style="min-height: 4rem"
+    >
+      <div class="d-flex align-items-center gap-5">
+        <a
+          class="font-headline-lg text-headline-lg font-black text-primary-fixed drop-shadow-[0_0_10px_rgba(0,251,251,0.5)] text-decoration-none"
+          href="#"
+          style="font-size: 18px"
+        >
+          SVU MAIN FRAME
+        </a>
+        <ul
+          class="d-none d-lg-flex align-items-center gap-1 list-unstyled mb-0"
+        >
+          
+          <li>
+            <a
+              class="nav-link-svu  text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="#research"
+              >FEATURED EVENTS</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu  text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="#courses"
+              >CATEGORIES</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu  text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="#terminal"
+              >LATEST EVENTS</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu  text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="contact.html"
+              >CONTACT US</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu  text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="about.html"
+               >ABOUT US</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu  text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="events.html"
+              >EVENTS</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button id="darkModeToggle" class="btn d-flex align-items-center justify-content-center rounded-circle border-0 p-0 transition-all hover:bg-surface-variant/50" style="width: 36px; height: 36px">
+          <span id="darkModeIcon" class="material-symbols-outlined text-primary-fixed" style="font-size: 22px; font-variation-settings: &quot;FILL&quot; 0">dark_mode</span>
+        </button>
+        <button id="menuToggle" class="btn d-lg-none d-flex align-items-center justify-content-center rounded-circle border-0 p-0 transition-all hover:bg-surface-variant/50" style="width: 36px; height: 36px">
+          <span class="material-symbols-outlined text-primary-fixed" style="font-size: 22px;">menu</span>
+        </button>
+      </div>
+    </header>
+    <div id="mobileNav" class="mobile-nav-overlay">
+      <button id="menuClose" class="btn position-absolute top-0 end-0 mt-3 me-3 border-0 p-2 rounded-circle hover:bg-surface-variant/50 transition-all">
+        <span class="material-symbols-outlined text-primary-fixed" style="font-size: 22px;">close</span>
+      </button>
+      <a href="#research">FEATURED EVENTS</a>
+      <a href="#courses">CATEGORIES</a>
+      <a href="#terminal">LATEST EVENTS</a>
+      <a href="contact.html">CONTACT US</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="events.html">EVENTS</a>
+    </div>
+
+    <main class="pt-24 pb-32 px-margin-desktop space-y-24 container-fluid">
+      <!-- Featured Events of the Week -->
+      <section id="research" class="space-y-8">
+        <div class="d-flex align-items-center gap-4">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            Featured Events of the Week
+          </h2>
+          <div
+            class="flex-grow-1"
+            style="height: 1px; background: #3a4a49"
+          ></div>
+        </div>
+        <div class="row">
+        <div
+          class="col-12 col-lg-8 mb-4 mb-lg-0 position-relative aspect-[21/9] overflow-hidden rounded-1 group neon-border-cyan"
+        >
+          <img
+            class="w-100 h-100 object-cover transition-transform duration-700 group-hover:scale-105"
+            data-alt="A high-tech cyberpunk computer server room with glowing blue and cyan fiber optic cables and neon lights reflecting on polished surfaces."
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCH6SEkpWLRlRvkh06pI4eh_6WJS47OWTK7viEAvcvrmLazT6VXV89O8gbKyGiiMPZdslxxWqp8xU9ChndcX80xAOOvO4OZZ_x3_0DWKEKvgauPF-713pz6YxSEykSXTllKvf8KLBHZMrbbdxGzllVm1446aZgwSagBlNs3eJE7RdPPQZx6mjUgVUk_zv7bY30dwFNszK_xIoqyqk5l9vkmlLJjknj4w8EkuogwAGTOEETybqCSmo6mtOxjXk4cVWz7upUUIJd7RR0"
+          />
+          <div
+            class="position-absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"
+          ></div>
+          <div class="position-absolute bottom-0 start-0 p-4 p-lg-5">
+            <span
+              class="d-inline-block px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label-mono text-uppercase tracking-widest mb-3"
+              style="font-size: 12px"
+              >Global Symposium</span
+            >
+            <h1
+              class="font-headline-xl text-headline-xl text-primary-fixed drop-shadow-sm text-uppercase"
+            >
+              <a href="event.html?id=1" class="text-primary-fixed text-decoration-none">AI Ethics in Virtual Governance</a>
+            </h1>
+            <p
+              class="font-body-lg text-body-lg text-on-surface-variant mb-3"
+              style="max-width: 36rem"
+            >
+              Join the elite research division for a deep dive into neural
+              network policy frameworks.
+            </p>
+            <button
+              class="btn bg-primary-fixed text-on-primary-fixed font-headline-md font-bold hover:bg-primary-fixed-dim transition-all text-uppercase d-inline-flex align-items-center gap-2 px-4 px-lg-5 py-3 border-0 rounded-0"
+            >
+              Initialize Protocol
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-12 col-lg-4 d-flex flex-column gap-3 gap-lg-4">
+          <div
+            class="glass-panel p-4 p-lg-5 d-flex flex-column justify-content-between border-r-2 border-r-secondary-container flex-grow-1"
+          >
+            <div>
+              <div
+                class="text-secondary font-label-mono mb-2"
+                style="font-size: 12px"
+              >
+                UPCOMING // ITE DEPT
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface">
+                <a href="event.html?id=2" class="text-on-surface text-decoration-none">Blockchain Scalability Workshop</a>
+              </h3>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <span class="font-academic-metadata text-secondary"
+                >04.12.2026</span
+              >
+              <span class="material-symbols-outlined text-secondary"
+                >database</span
+              >
+            </div>
+          </div>
+          <div
+            class="glass-panel p-4 p-lg-5 d-flex flex-column justify-content-between border-r-2 border-r-tertiary-fixed flex-grow-1"
+          >
+            <div>
+              <div
+                class="text-tertiary-fixed font-label-mono mb-2"
+                style="font-size: 12px"
+              >
+                LIVE // BIT DEPT
+              </div>
+              <h3 class="font-headline-md text-headline-md text-on-surface">
+                <a href="event.html?id=3" class="text-on-surface text-decoration-none">Quantum Cryptography Seminar</a>
+              </h3>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-4">
+              <span class="font-academic-metadata text-tertiary-fixed"
+                >ACTIVE NOW</span
+              >
+              <span class="material-symbols-outlined text-tertiary-fixed"
+                >lock_open</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Categories -->
+      <section id="courses" class="space-y-8">
+        <div class="d-flex align-items-center gap-4">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            Categories
+          </h2>
+          <div
+            class="flex-grow-1"
+            style="height: 1px; background: #3a4a49"
+          ></div>
+        </div>
+        <div
+          class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter mt-4"
+        >
+          <a href="events.html?cat=GLOBAL%20SYMPOSIUM"
+            class="group glass-panel p-6 d-flex flex-column align-items-center gap-4 hover-neon-border-cyan transition-all border-0 bg-transparent text-decoration-none"
+          >
+            <span
+              class="material-symbols-outlined text-primary-fixed text-4xl group-hover:scale-110 transition-transform"
+              >public</span
+            >
+            <span
+              class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-primary-fixed"
+              >SYMPOSIUM</span
+            >
+          </a>
+          <a href="events.html?cat=WORKSHOP"
+            class="group glass-panel p-6 d-flex flex-column align-items-center gap-4 hover-neon-border-magenta transition-all border-0 bg-transparent text-decoration-none"
+          >
+            <span
+              class="material-symbols-outlined text-secondary text-4xl group-hover:scale-110 transition-transform"
+              >school</span
+            >
+            <span
+              class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-secondary"
+              >WORKSHOP</span
+            >
+          </a>
+          <a href="events.html?cat=SEMINAR"
+            class="group glass-panel p-6 d-flex flex-column align-items-center gap-4 hover-border-tertiary-fixed transition-all border-0 bg-transparent text-decoration-none"
+          >
+            <span
+              class="material-symbols-outlined text-tertiary-fixed text-4xl group-hover:scale-110 transition-transform"
+              >podcasts</span
+            >
+            <span
+              class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-tertiary-fixed"
+              >SEMINAR</span
+            >
+          </a>
+          <a href="events.html?cat=EXPO"
+            class="group glass-panel p-6 d-flex flex-column align-items-center gap-4 hover-neon-border-cyan transition-all border-0 bg-transparent text-decoration-none"
+          >
+            <span
+              class="material-symbols-outlined text-primary-fixed text-4xl group-hover:scale-110 transition-transform"
+              >storefront</span
+            >
+            <span
+              class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-primary-fixed"
+              >EXPO</span
+            >
+          </a>
+          <a href="events.html?cat=CULTURE"
+            class="group glass-panel p-6 d-flex flex-column align-items-center gap-4 hover-neon-border-magenta transition-all border-0 bg-transparent text-decoration-none"
+          >
+            <span
+              class="material-symbols-outlined text-secondary text-4xl group-hover:scale-110 transition-transform"
+              >history_edu</span
+            >
+            <span
+              class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-secondary"
+              >CULTURE</span
+            >
+          </a>
+          <a href="events.html?cat=SPORTS"
+            class="group glass-panel p-6 d-flex flex-column align-items-center gap-4 hover-border-tertiary-fixed transition-all border-0 bg-transparent text-decoration-none"
+          >
+            <span
+              class="material-symbols-outlined text-tertiary-fixed text-4xl group-hover:scale-110 transition-transform"
+              >sports_esports</span
+            >
+            <span
+              class="font-label-mono text-label-mono text-on-surface-variant group-hover:text-tertiary-fixed"
+              >SPORTS</span
+            >
+          </a>
+        </div>
+      </section>
+
+      <!-- Student Roster -->
+      <section id="departments" class="space-y-8">
+        <div class="d-flex align-items-center gap-4">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            Class Roster // SVU 2026
+          </h2>
+          <div
+            class="flex-grow-1"
+            style="height: 1px; background: #3a4a49"
+          ></div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mt-2">
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-primary-fixed"
+            >
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center rounded-circle bg-primary-fixed/20"
+                  style="width: 40px; height: 40px"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary-fixed"
+                    style="font-size: 20px"
+                    >person</span
+                  >
+                </div>
+                <div>
+                  <div
+                    class="font-academic-metadata text-primary-fixed"
+                    style="font-size: 10px"
+                  >
+                    C1
+                  </div>
+                  <div
+                    class="font-academic-metadata text-outline"
+                    style="font-size: 10px"
+                  >
+                    Sedra_307027
+                  </div>
+                </div>
+              </div>
+              <div class="font-label-mono text-label-mono text-on-surface">
+                Sedra Ammar Taktouk
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-secondary"
+            >
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center rounded-circle bg-secondary/20"
+                  style="width: 40px; height: 40px"
+                >
+                  <span
+                    class="material-symbols-outlined text-secondary"
+                    style="font-size: 20px"
+                    >person</span
+                  >
+                </div>
+                <div>
+                  <div
+                    class="font-academic-metadata text-secondary"
+                    style="font-size: 10px"
+                  >
+                    C2
+                  </div>
+                  <div
+                    class="font-academic-metadata text-outline"
+                    style="font-size: 10px"
+                  >
+                    jawdat_286380
+                  </div>
+                </div>
+              </div>
+              <div class="font-label-mono text-label-mono text-on-surface">
+                Jawdat Mohammed Hohsess
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-tertiary-fixed"
+            >
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center rounded-circle bg-tertiary-fixed/20"
+                  style="width: 40px; height: 40px"
+                >
+                  <span
+                    class="material-symbols-outlined text-tertiary-fixed"
+                    style="font-size: 20px"
+                    >person</span
+                  >
+                </div>
+                <div>
+                  <div
+                    class="font-academic-metadata text-tertiary-fixed"
+                    style="font-size: 10px"
+                  >
+                    C6
+                  </div>
+                  <div
+                    class="font-academic-metadata text-outline"
+                    style="font-size: 10px"
+                  >
+                    yousef_283769
+                  </div>
+                </div>
+              </div>
+              <div class="font-label-mono text-label-mono text-on-surface">
+                Yousef Wessam Alkhair
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-secondary"
+            >
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center rounded-circle bg-secondary/20"
+                  style="width: 40px; height: 40px"
+                >
+                  <span
+                    class="material-symbols-outlined text-secondary"
+                    style="font-size: 20px"
+                    >person</span
+                  >
+                </div>
+                <div>
+                  <div
+                    class="font-academic-metadata text-secondary"
+                    style="font-size: 10px"
+                  >
+                    C2
+                  </div>
+                  <div
+                    class="font-academic-metadata text-outline"
+                    style="font-size: 10px"
+                  >
+                    mariana_293680
+                  </div>
+                </div>
+              </div>
+              <div class="font-label-mono text-label-mono text-on-surface">
+                Maryana Louay Al-Nasser
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-secondary"
+            >
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div
+                  class="d-flex align-items-center justify-content-center rounded-circle bg-secondary/20"
+                  style="width: 40px; height: 40px"
+                >
+                  <span
+                    class="material-symbols-outlined text-secondary"
+                    style="font-size: 20px"
+                    >person</span
+                  >
+                </div>
+                <div>
+                  <div
+                    class="font-academic-metadata text-secondary"
+                    style="font-size: 10px"
+                  >
+                    C2
+                  </div>
+                  <div
+                    class="font-academic-metadata text-outline"
+                    style="font-size: 10px"
+                  >
+                    raghad_292959
+                  </div>
+                </div>
+              </div>
+              <div class="font-label-mono text-label-mono text-on-surface">
+                Raghad Yassin Al-Hashish
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest Events -->
+      <section id="terminal" class="space-y-8">
+        <div class="d-flex justify-content-between align-items-end">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            Latest Events
+          </h2>
+          <a
+            class="font-label-mono text-label-mono text-secondary link-underline link-underline-opacity-0 link-offset-2 hover:underline text-decoration-none"
+            href="#"
+            >VIEW ALL LOGS</a
+          >
+        </div>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mt-2">
+          <!-- Event Card 1 -->
+          <div class="col">
+            <div
+              class="card glass-panel h-100 border-0 border-bottom border-4 border-primary-fixed rounded-0"
+            >
+              <div
+                class="card-img-top position-relative overflow-hidden"
+                style="height: 12rem"
+              >
+                <img
+                  class="w-100 h-100 object-cover transition-transform duration-500 group-hover:scale-110"
+                  data-alt="A futuristic workspace with multiple computer monitors displaying complex data code and glowing interfaces in neon magenta and cyan."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlaz-XByb_A240U5Q1SqaSo8BDkv30AOlwDRdbJAaLoPkoBx8iQ0G1L8Z5iVZRDALPYI6TRA12fxoU4P-LBHeMHZ2qnK9i8TM1V4dvs3qQW4y4ohnRcm-SdzJtB3Jl4U_Z0_OkZWwPajwG3wnzZPI7KF50C7p3OipaeHbKsv6Ga7OnLYFnRCSR3SPDPK54WDM_P63_Atuj_1GHVS4w2BtOCj1wxG4e3Bq6H66BNQZpRcp2WijiiNGRwWl9MjfZNzJC26M-Qz5LucM"
+                />
+                <div
+                  class="position-absolute top-0 end-0 m-3 bg-background/80 backdrop-blur-md px-3 py-1 font-academic-metadata text-primary-fixed"
+                >
+                  FREE ENTRY
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column gap-3 p-4">
+                <div
+                  class="d-flex justify-content-between font-label-mono text-xs text-outline"
+                >
+                  <span>#ITE 2026</span>
+                  <span>24 OCT</span>
+                </div>
+                <h4
+                  class="card-title font-headline-md text-headline-md text-on-surface mb-0"
+                  style="line-height: 1.2"
+                >
+                  <a href="event.html?id=4" class="text-on-surface text-decoration-none">Neural Architecture Search (NAS) Workshop</a>
+                </h4>
+                <div
+                  class="d-flex align-items-center gap-2 text-on-surface-variant"
+                >
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >location_on</span
+                  >
+                  <span class="font-academic-metadata" style="font-size: 12px"
+                    >SVU VIRTUAL NODE A</span
+                  >
+                </div>
+                <button
+                  class="btn w-100 border border-primary-fixed/30 text-primary-fixed font-label-mono hover:bg-primary-fixed hover:text-on-primary-fixed transition-all rounded-0 mt-auto"
+                >
+                  REGISTER FOR NODE
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Event Card 2 -->
+          <div class="col">
+            <div
+              class="card glass-panel h-100 border-0 border-bottom border-4 border-secondary rounded-0"
+            >
+              <div
+                class="card-img-top position-relative overflow-hidden"
+                style="height: 12rem"
+              >
+                <img
+                  class="w-100 h-100 object-cover transition-transform duration-500 group-hover:scale-110"
+                  data-alt="An abstract visualization of global data networks with glowing light paths connecting various nodes across a digital earth."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBDbb333XbJBvzuSHapGF1t4Ei3D9a8t303Hyj2Kwfr0QgiLMDo9pby106peCIifwElh311E34SUS0DrDRyVgsGt1vtgcpHDtBZH4tHttjCQguliPD95qsDY4dLiKMmCPIrJ3D_1E_fKTybdnJ5DS41H8qEYghhn2hYcrW0U4sNIEsDTInG3WBs_1jWcy3VKdd7HweTL3tGMylsQPn6qTj19N6T3kO9fKtPOPARXR-CPxvD-Umd9q1tnDz2KPkb7CTmRFLMYql8SY"
+                />
+                <div
+                  class="position-absolute top-0 end-0 m-3 bg-background/80 backdrop-blur-md px-3 py-1 font-academic-metadata text-secondary"
+                >
+                  50.00 SP
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column gap-3 p-4">
+                <div
+                  class="d-flex justify-content-between font-label-mono text-xs text-outline"
+                >
+                  <span>#BIT 402</span>
+                  <span>12 NOV</span>
+                </div>
+                <h4
+                  class="card-title font-headline-md text-headline-md text-on-surface mb-0"
+                  style="line-height: 1.2"
+                >
+                  <a href="event.html?id=5" class="text-on-surface text-decoration-none">Advanced Cybersecurity Defense Protocols</a>
+                </h4>
+                <div
+                  class="d-flex align-items-center gap-2 text-on-surface-variant"
+                >
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >location_on</span
+                  >
+                  <span class="font-academic-metadata" style="font-size: 12px"
+                    >SVU MAIN CAMPUS DM</span
+                  >
+                </div>
+                <button
+                  class="btn w-100 border border-secondary/30 text-secondary font-label-mono hover:bg-secondary hover:text-on-secondary transition-all rounded-0 mt-auto"
+                >
+                  SECURE CREDENTIALS
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Event Card 3 -->
+          <div class="col">
+            <div
+              class="card glass-panel h-100 border-0 border-bottom border-4 border-tertiary-fixed rounded-0"
+            >
+              <div
+                class="card-img-top position-relative overflow-hidden"
+                style="height: 12rem"
+              >
+                <img
+                  class="w-100 h-100 object-cover transition-transform duration-500 group-hover:scale-110"
+                  data-alt="A laboratory setting showcasing a sleek robotic arm working on high-precision electronics under cold studio lighting."
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIrbOCOyxCQOgnxMaQotClkNO2MEXgMuAPnJVghXMn5Ch7fU-WON94PErDN6cHqRfMWCF7OvNo62K2Hrdo8sH2M9S1A6uFDCdUsXWXeQUb8gqmpMuYEnDWME5XfU8N_MIQCH1IJUKghknkdMh7g63NAyzIh_3cRelFR9NMdqA0sTRalBLEN9uL9HoCjHW9skE1L_poG_lM6_AY0ROEW6eGxK0NaXl03LHgVtHMBZbvWfu80Ys0BWCoFsWH4z2IsCginLlp97BCl5Q"
+                />
+                <div
+                  class="position-absolute top-0 end-0 m-3 bg-background/80 backdrop-blur-md px-3 py-1 font-academic-metadata text-tertiary-fixed"
+                >
+                  SPONSORED
+                </div>
+              </div>
+              <div class="card-body d-flex flex-column gap-3 p-4">
+                <div
+                  class="d-flex justify-content-between font-label-mono text-xs text-outline"
+                >
+                  <span>#BAIT EX</span>
+                  <span>05 DEC</span>
+                </div>
+                <h4
+                  class="card-title font-headline-md text-headline-md text-on-surface mb-0"
+                  style="line-height: 1.2"
+                >
+                  <a href="event.html?id=6" class="text-on-surface text-decoration-none">Business Intelligence &amp; Applied Tech Expo</a>
+                </h4>
+                <div
+                  class="d-flex align-items-center gap-2 text-on-surface-variant"
+                >
+                  <span
+                    class="material-symbols-outlined"
+                    style="font-size: 14px"
+                    >location_on</span
+                  >
+                  <span class="font-academic-metadata" style="font-size: 12px"
+                    >VIRTUAL PLAZA 01</span
+                  >
+                </div>
+                <button
+                  class="btn w-100 border border-tertiary-fixed/30 text-tertiary-fixed font-label-mono hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all rounded-0 mt-auto"
+                >
+                  ACCESS STREAM
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Us -->
+      <section id="about" class="space-y-8">
+        <div class="d-flex align-items-center gap-4">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            About Us
+          </h2>
+          <div
+            class="flex-grow-1"
+            style="height: 1px; background: #3a4a49"
+          ></div>
+        </div>
+        <div class="glass-panel p-5 p-lg-6">
+          <div class="row g-4 g-lg-5">
+            <div class="col-12 col-lg-6">
+              <h3
+                class="font-headline-md text-headline-md text-on-surface mb-3"
+              >
+                Syrian Virtual University
+              </h3>
+              <p class="font-body-lg text-body-lg text-on-surface-variant mb-0">
+                Pioneering digital education since 2022, SVU delivers
+                cutting-edge academic programs through a cyber-infused learning
+                environment. Our division merges rigorous curricula with
+                futuristic methodology to produce next-generation innovators.
+              </p>
+            </div>
+            <div class="col-12 col-lg-6">
+              <div class="d-flex flex-column gap-4">
+                <div
+                  class="d-flex align-items-center gap-3 border-bottom border-outline-variant pb-3"
+                >
+                  <span
+                    class="material-symbols-outlined text-primary-fixed"
+                    style="font-size: 28px"
+                    >psychology</span
+                  >
+                  <div>
+                    <div class="font-label-mono text-label-mono text-on-surface">
+                      AI &amp; Machine Learning
+                    </div>
+                    <div
+                      class="font-academic-metadata text-on-surface-variant"
+                      style="font-size: 12px"
+                    >
+                      Advanced neural network research
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="d-flex align-items-center gap-3 border-bottom border-outline-variant pb-3"
+                >
+                  <span
+                    class="material-symbols-outlined text-secondary"
+                    style="font-size: 28px"
+                    >enhanced_encryption</span
+                  >
+                  <div>
+                    <div class="font-label-mono text-label-mono text-on-surface">
+                      Cybersecurity
+                    </div>
+                    <div
+                      class="font-academic-metadata text-on-surface-variant"
+                      style="font-size: 12px"
+                    >
+                      Defense protocol engineering
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-tertiary-fixed"
+                    style="font-size: 28px"
+                    >account_tree</span
+                  >
+                  <div>
+                    <div class="font-label-mono text-label-mono text-on-surface">
+                      Blockchain &amp; distributed systems
+                    </div>
+                    <div
+                      class="font-academic-metadata text-on-surface-variant"
+                      style="font-size: 12px"
+                    >
+                      Decentralized infrastructure
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Us -->
+      <section id="contact" class="space-y-8">
+        <div class="d-flex align-items-center gap-4">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            Contact Us
+          </h2>
+          <div
+            class="flex-grow-1"
+            style="height: 1px; background: #3a4a49"
+          ></div>
+        </div>
+        <div class="glass-panel p-5 p-lg-6">
+          <div class="row g-4 g-lg-5">
+            <div class="col-12 col-lg-5">
+              <h3
+                class="font-headline-md text-headline-md text-on-surface mb-3"
+              >
+                Establish Connection
+              </h3>
+              <p
+                class="font-body-lg text-body-lg text-on-surface-variant mb-4"
+              >
+                Reach out to our academic operations division through the
+                secure terminal channels below.
+              </p>
+              <div class="d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-primary-fixed"
+                    style="font-size: 22px"
+                    >mail</span
+                  >
+                  <span
+                    class="font-academic-metadata text-on-surface-variant"
+                    style="font-size: 12px"
+                    >contact@svu.edu.sy</span
+                  >
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-secondary"
+                    style="font-size: 22px"
+                    >call</span
+                  >
+                  <span
+                    class="font-academic-metadata text-on-surface-variant"
+                    style="font-size: 12px"
+                    >+963 11 234 5678</span
+                  >
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                  <span
+                    class="material-symbols-outlined text-tertiary-fixed"
+                    style="font-size: 22px"
+                    >location_on</span
+                  >
+                  <span
+                    class="font-academic-metadata text-on-surface-variant"
+                    style="font-size: 12px"
+                    >SVU Main Campus, Damascus, Syria</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-7">
+              <form id="contactForm" class="row g-3" novalidate>
+                <div class="col-12 col-md-6">
+                  <input
+                    id="contactId"
+                    type="text"
+                    class="form-control form-control-svu border-0 rounded-0 px-3 font-academic-metadata"
+                    placeholder="YOUR_ID"
+                    style="font-size: 13px"
+                    required
+                  />
+                </div>
+                <div class="col-12 col-md-6">
+                  <input
+                    id="contactEmail"
+                    type="email"
+                    class="form-control form-control-svu border-0 rounded-0 px-3 font-academic-metadata"
+                    placeholder="EMAIL_NODE"
+                    style="font-size: 13px"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <textarea
+                    id="contactMessage"
+                    class="form-control form-control-svu border-0 rounded-0 px-3 font-academic-metadata"
+                    rows="3"
+                    placeholder="TRANSMIT_MESSAGE"
+                    style="font-size: 13px"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <button
+                    type="submit"
+                    class="btn bg-primary-fixed text-on-primary-fixed font-label-mono hover:bg-primary-fixed-dim transition-all rounded-0 px-4 py-2 border-0"
+                  >
+                    <span class="d-flex align-items-center gap-2"
+                      >SEND TRANSMISSION
+                      <span class="material-symbols-outlined" style="font-size: 16px"
+                        >send</span
+                      ></span
+                    >
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dual-Purpose Scroll Button -->
+    <div
+      class="fixed-bottom d-flex justify-content-end pb-5 pe-4 pe-lg-5"
+      style="z-index: 40; pointer-events: none"
+    >
+      <button
+        id="scrollToggle"
+        class="scroll-btn glass-panel d-flex align-items-center justify-content-center rounded-circle border-0 p-0"
+        style="
+          width: 52px;
+          height: 52px;
+          pointer-events: auto;
+          box-shadow:
+            0 0 15px -3px rgba(0, 251, 251, 0.4),
+            0 0 15px -3px rgba(254, 0, 254, 0.4);
+          border: 1px solid rgba(131, 148, 147, 0.3);
+          cursor: pointer;
+        "
+      >
+        <span
+          id="scrollIcon"
+          class="material-symbols-outlined text-primary-fixed"
+          style="font-size: 28px"
+          >expand_less</span
+        >
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="w-100 py-4 py-lg-5 px-margin-desktop d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 border-top border-outline-variant bg-surface-container-lowest mt-5"
+    >
+      <div class="text-center text-md-start">
+        <div class="font-label-mono text-label-mono text-tertiary-fixed mb-2">
+          SYRIAN VIRTUAL UNIVERSITY // ACADEMIC FUTURISM DIVISION
+        </div>
+        <div
+          class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline mb-2"
+        >
+           CLASS: <span class="text-tertiary-fixed">C1 • C2 • C6</span> // YEAR:
+          <span class="text-tertiary-fixed">2026</span> // ENROLLED:
+          <span class="text-tertiary-fixed">5</span>
+        </div>
+        <div
+          class="d-flex align-items-center gap-2 justify-content-center justify-content-md-start"
+        >
+          <div
+            class="rounded-circle bg-tertiary-fixed-dim"
+            style="width: 8px; height: 8px; animation: pulse 2s infinite"
+          ></div>
+          <span
+            class="font-academic-metadata text-tertiary-fixed-dim"
+            style="font-size: 10px"
+            >SYSTEM STATUS: LIVE // NODE: SVU-DAM-01 //
+            2026-10-24T14:32:00Z</span
+          >
+        </div>
+        <p
+          class="font-academic-metadata mb-0 text-outline opacity-50 mt-2"
+          style="font-size: 10px"
+        >
+          &copy; 2026 SYRIAN VIRTUAL UNIVERSITY. ALL RIGHTS RESERVED BY SYSTEM
+          CORE.
+        </p>
+      </div>
+      <div
+        class="d-flex flex-column align-items-center align-items-md-end gap-3"
+      >
+        <div class="d-flex gap-4 gap-lg-5 flex-wrap justify-content-center">
+          <a
+            class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline link-underline link-underline-opacity-0 link-offset-2 hover:text-tertiary-fixed-dim transition-colors text-decoration-none"
+            href="about.html"
+            >ABOUT US</a
+          >
+          <a
+            class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline link-underline link-underline-opacity-0 link-offset-2 hover:text-tertiary-fixed-dim transition-colors text-decoration-none"
+            href="contact.html"
+            >CONTACT US</a
+          >
+          <a
+            class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline link-underline link-underline-opacity-0 link-offset-2 hover:text-tertiary-fixed-dim transition-colors text-decoration-none"
+            href="events.html"
+            >EVENTS</a
+          >
+        </div>
+        <div class="d-flex gap-3">
+          <a
+            class="text-outline link-underline link-underline-opacity-0 hover:text-primary-fixed transition-colors text-decoration-none"
+            href="#"
+            ><span class="material-symbols-outlined">share</span></a
+          >
+          <a
+            class="text-outline link-underline link-underline-opacity-0 hover:text-primary-fixed transition-colors text-decoration-none"
+            href="#"
+            ><span class="material-symbols-outlined">public</span></a
+          >
+          <a
+            class="text-outline link-underline link-underline-opacity-0 hover:text-primary-fixed transition-colors text-decoration-none"
+            href="#"
+            ><span class="material-symbols-outlined">hub</span></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <script src="./assets/js/index-js.js"></script>
+  </body>
+</html>

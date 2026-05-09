@@ -1,0 +1,676 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SVU | CONTACT TERMINAL</title>
+    <link
+      crossorigin="anonymous"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;family=Hanken+Grotesk:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        important: true,
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed-dim": "var(--tertiary-fixed-dim)",
+              outline: "var(--outline)",
+              "inverse-surface": "var(--inverse-surface)",
+              "primary-fixed": "var(--primary-fixed)",
+              "on-tertiary-container": "var(--on-tertiary-container)",
+              "surface-bright": "var(--surface-bright)",
+              "surface-container-high": "var(--surface-container-high)",
+              "surface-dim": "var(--surface-dim)",
+              "on-secondary": "var(--on-secondary)",
+              "on-primary": "var(--on-primary)",
+              "on-surface-variant": "var(--on-surface-variant)",
+              "secondary-fixed": "var(--secondary-fixed)",
+              "tertiary-container": "var(--tertiary-container)",
+              background: "var(--bg)",
+              "on-tertiary": "var(--on-tertiary)",
+              "on-background": "var(--on-bg)",
+              "inverse-primary": "var(--inverse-primary)",
+              "surface-container": "var(--surface-container)",
+              "secondary-fixed-dim": "var(--secondary-fixed-dim)",
+              "surface-variant": "var(--surface-variant)",
+              "surface-tint": "var(--surface-tint)",
+              "on-tertiary-fixed-variant": "var(--on-tertiary-fixed-variant)",
+              "surface-container-highest": "var(--surface-container-highest)",
+              "inverse-on-surface": "var(--inverse-on-surface)",
+              tertiary: "var(--tertiary)",
+              "outline-variant": "var(--outline-variant)",
+              "on-primary-container": "var(--on-primary-container)",
+              surface: "var(--surface)",
+              "primary-container": "var(--primary-container)",
+              "on-error-container": "var(--on-error-container)",
+              "on-secondary-fixed-variant": "var(--on-secondary-fixed-variant)",
+              "on-primary-fixed-variant": "var(--on-primary-fixed-variant)",
+              "tertiary-fixed": "var(--tertiary-fixed)",
+              "on-surface": "var(--on-surface)",
+              "primary-fixed-dim": "var(--primary-fixed-dim)",
+              "surface-container-low": "var(--surface-container-low)",
+              error: "var(--error)",
+              "surface-container-lowest": "var(--surface-container-lowest)",
+              "on-secondary-container": "var(--on-secondary-container)",
+              "on-primary-fixed": "var(--on-primary-fixed)",
+              secondary: "var(--secondary)",
+              "on-error": "var(--on-error)",
+              primary: "var(--primary)",
+              "error-container": "var(--error-container)",
+              "on-secondary-fixed": "var(--on-secondary-fixed)",
+              "on-tertiary-fixed": "var(--on-tertiary-fixed)",
+              "secondary-container": "var(--secondary-container)",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "grid-columns": "12",
+              gutter: "24px",
+              unit: "4px",
+              "margin-desktop": "64px",
+              "margin-mobile": "16px",
+            },
+            fontFamily: {
+              "body-lg": ["Hanken Grotesk"],
+              "headline-lg": ["Space Grotesk"],
+              "headline-md": ["Space Grotesk"],
+              "headline-xl": ["Space Grotesk"],
+              "body-md": ["Hanken Grotesk"],
+              "academic-metadata": ["JetBrains Mono"],
+              "label-mono": ["JetBrains Mono"],
+              headline: ["Space Grotesk"],
+              display: ["Space Grotesk"],
+            },
+            fontSize: {
+              "headline-xl": [
+                "48px",
+                { lineHeight: "1.1", letterSpacing: "-0.02em" },
+              ],
+              "headline-lg": ["32px", { lineHeight: "1.2" }],
+              "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+              "body-lg": ["18px", { lineHeight: "1.6" }],
+              "body-md": ["16px", { lineHeight: "1.6" }],
+              "label-mono": [
+                "14px",
+                { lineHeight: "1", letterSpacing: "0.05em", fontWeight: "500" },
+              ],
+              "academic-metadata": ["12px", { lineHeight: "1.4" }],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="./assets/css/contact-style.css" />
+    <style></style>
+  </head>
+  <body
+    class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed scroll-smooth scanline"
+  >
+    <!-- TopNavBar -->
+    <header
+      id="mainNavbar"
+      class="navbar-svu fixed top-0 w-100 z-50 d-flex align-items-center justify-content-between bg-background/80 backdrop-blur-xl border-bottom border-outline-variant px-margin-desktop"
+      style="min-height: 4rem"
+    >
+      <div class="d-flex align-items-center gap-5">
+        <a
+          class="font-headline-lg text-headline-lg font-black text-primary-fixed drop-shadow-[0_0_10px_rgba(0,251,251,0.5)] text-decoration-none"
+          href="code.html"
+          style="font-size: 18px"
+        >
+          SVU MAIN FRAME
+        </a>
+        <ul
+          class="d-none d-lg-flex align-items-center gap-1 list-unstyled mb-0"
+        >
+          <li>
+            <a
+              class="nav-link-svu text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="code.html#research"
+              >FEATURED EVENTS</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="code.html#courses"
+              >CATEGORIES</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="code.html#terminal"
+              >LATEST EVENTS</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu active text-label-mono text-uppercase tracking-widest text-primary-fixed text-decoration-none px-3 py-2 rounded-1 transition-colors"
+              href="contact.html"
+              >CONTACT US</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="about.html"
+              >ABOUT US</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link-svu text-label-mono text-uppercase tracking-widest text-on-surface-variant text-decoration-none px-3 py-2 rounded-1 hover:bg-surface-variant/30 transition-all"
+              href="events.html"
+              >EVENTS</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button
+          id="darkModeToggle"
+          class="btn d-flex align-items-center justify-content-center rounded-circle border-0 p-0 transition-all hover:bg-surface-variant/50"
+          style="width: 36px; height: 36px"
+        >
+          <span
+            id="darkModeIcon"
+            class="material-symbols-outlined text-primary-fixed"
+            style="font-size: 22px; font-variation-settings: &quot;FILL&quot; 0"
+            >dark_mode</span
+          >
+        </button>
+        <button
+          id="menuToggle"
+          class="btn d-lg-none d-flex align-items-center justify-content-center rounded-circle border-0 p-0 transition-all hover:bg-surface-variant/50"
+          style="width: 36px; height: 36px"
+        >
+          <span
+            class="material-symbols-outlined text-primary-fixed"
+            style="font-size: 22px"
+            >menu</span
+          >
+        </button>
+      </div>
+    </header>
+    <div id="mobileNav" class="mobile-nav-overlay">
+      <button
+        id="menuClose"
+        class="btn position-absolute top-0 end-0 mt-3 me-3 border-0 p-2 rounded-circle hover:bg-surface-variant/50 transition-all"
+      >
+        <span
+          class="material-symbols-outlined text-primary-fixed"
+          style="font-size: 22px"
+          >close</span
+        >
+      </button>
+      <a href="code.html#research">FEATURED EVENTS</a>
+      <a href="code.html#courses">CATEGORIES</a>
+      <a href="code.html#terminal">LATEST EVENTS</a>
+      <a href="contact.html">CONTACT US</a>
+      <a href="about.html">ABOUT US</a>
+      <a href="events.html">EVENTS</a>
+    </div>
+
+    <main class="pt-24 pb-32 px-margin-desktop space-y-24 container-fluid">
+      <!-- Hero Contact -->
+      <section class="row align-items-center">
+        <div class="col-12 col-lg-6 mb-4 mb-lg-0">
+          <span
+            class="d-inline-block px-3 py-1 bg-primary-fixed text-on-primary-fixed font-label-mono text-uppercase tracking-widest mb-3"
+            style="font-size: 12px"
+            >SECURE CHANNEL // OPEN</span
+          >
+          <h1
+            class="font-headline-xl text-headline-xl text-primary-fixed drop-shadow-sm text-uppercase"
+          >
+            Contact Us
+          </h1>
+          <p
+            class="font-body-lg text-body-lg text-on-surface-variant mb-4"
+            style="max-width: 32rem"
+          >
+            Establish a direct encrypted link to our academic operations
+            division. All transmissions are secured via SVU protocol layer.
+          </p>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <div
+                class="d-flex align-items-center justify-content-center rounded-circle"
+                style="
+                  width: 40px;
+                  height: 40px;
+                  background: var(--primary-fixed);
+                "
+              >
+                <span
+                  class="material-symbols-outlined text-on-primary-fixed"
+                  style="font-size: 20px"
+                  >mail</span
+                >
+              </div>
+              <div>
+                <div
+                  class="font-academic-metadata text-primary-fixed"
+                  style="font-size: 10px"
+                >
+                  EMAIL NODE
+                </div>
+                <span
+                  class="font-academic-metadata text-on-surface-variant"
+                  style="font-size: 12px"
+                  >contact@svu.edu.sy</span
+                >
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div
+                class="d-flex align-items-center justify-content-center rounded-circle"
+                style="width: 40px; height: 40px; background: var(--secondary)"
+              >
+                <span
+                  class="material-symbols-outlined text-on-secondary"
+                  style="font-size: 20px"
+                  >call</span
+                >
+              </div>
+              <div>
+                <div
+                  class="font-academic-metadata text-secondary"
+                  style="font-size: 10px"
+                >
+                  HOTLINE
+                </div>
+                <span
+                  class="font-academic-metadata text-on-surface-variant"
+                  style="font-size: 12px"
+                  >+963 11 234 5678</span
+                >
+              </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div
+                class="d-flex align-items-center justify-content-center rounded-circle"
+                style="
+                  width: 40px;
+                  height: 40px;
+                  background: var(--tertiary-fixed);
+                "
+              >
+                <span
+                  class="material-symbols-outlined text-on-tertiary-fixed"
+                  style="font-size: 20px"
+                  >location_on</span
+                >
+              </div>
+              <div>
+                <div
+                  class="font-academic-metadata text-tertiary-fixed"
+                  style="font-size: 10px"
+                >
+                  CAMPUS
+                </div>
+                <span
+                  class="font-academic-metadata text-on-surface-variant"
+                  style="font-size: 12px"
+                  >SVU Main Campus, Damascus, Syria</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="glass-panel p-5 neon-border-cyan">
+            <h3 class="font-headline-md text-headline-md text-on-surface mb-4">
+              Send Transmission
+            </h3>
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <input
+                    id="contactId"
+                    type="text"
+                    class="form-control form-control-svu border-0 rounded-0 px-3 font-academic-metadata"
+                    placeholder="YOUR_ID"
+                    style="font-size: 13px"
+                    required
+                  />
+                </div>
+                <div class="col-12 col-md-6">
+                  <input
+                    id="contactEmail"
+                    type="email"
+                    class="form-control form-control-svu border-0 rounded-0 px-3 font-academic-metadata"
+                    placeholder="EMAIL_NODE"
+                    style="font-size: 13px"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <textarea
+                    id="contactMessage"
+                    class="form-control form-control-svu border-0 rounded-0 px-3 font-academic-metadata"
+                    rows="4"
+                    placeholder="TRANSMIT_MESSAGE"
+                    style="font-size: 13px"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <button
+                    type="submit"
+                    class="btn bg-primary-fixed text-on-primary-fixed font-label-mono hover:bg-primary-fixed-dim transition-all rounded-0 px-4 py-2 border-0 w-100"
+                  >
+                    <span
+                      class="d-flex align-items-center justify-content-center gap-2"
+                      >SEND TRANSMISSION
+                      <span
+                        class="material-symbols-outlined"
+                        style="font-size: 16px"
+                        >send</span
+                      ></span
+                    >
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Operating Hours -->
+      <section class="space-y-8">
+        <div class="d-flex align-items-center gap-4">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            Operating Status
+          </h2>
+          <div
+            class="flex-grow-1"
+            style="height: 1px; background: #3a4a49"
+          ></div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-primary-fixed"
+            >
+              <span
+                class="material-symbols-outlined text-primary-fixed mb-3"
+                style="font-size: 32px"
+                >schedule</span
+              >
+              <h4
+                class="font-headline-md text-headline-md text-on-surface mb-2"
+              >
+                Academic Hours
+              </h4>
+              <div
+                class="font-academic-metadata text-on-surface-variant"
+                style="font-size: 12px"
+              >
+                SUN – THU<br />
+                08:00 – 16:00 GT
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-secondary"
+            >
+              <span
+                class="material-symbols-outlined text-secondary mb-3"
+                style="font-size: 32px"
+                >support</span
+              >
+              <h4
+                class="font-headline-md text-headline-md text-on-surface mb-2"
+              >
+                Tech Support
+              </h4>
+              <div
+                class="font-academic-metadata text-on-surface-variant"
+                style="font-size: 12px"
+              >
+                24 / 7<br />
+                Remote assistance active
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div
+              class="glass-panel p-4 h-100 d-flex flex-column border-bottom border-4 border-tertiary-fixed"
+            >
+              <span
+                class="material-symbols-outlined text-tertiary-fixed mb-3"
+                style="font-size: 32px"
+                >wifi</span
+              >
+              <h4
+                class="font-headline-md text-headline-md text-on-surface mb-2"
+              >
+                Response Time
+              </h4>
+              <div
+                class="font-academic-metadata text-on-surface-variant"
+                style="font-size: 12px"
+              >
+                Avg. 2.4s<br />
+                SLA 99.97%
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map / Additional Channels -->
+      <section class="space-y-8">
+        <div class="d-flex align-items-center gap-4">
+          <h2
+            class="font-headline-lg text-headline-lg text-primary-fixed text-uppercase tracking-tighter mb-0"
+          >
+            Alternative Channels
+          </h2>
+          <div
+            class="flex-grow-1"
+            style="height: 1px; background: #3a4a49"
+          ></div>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <div class="glass-panel p-4 d-flex align-items-center gap-3">
+              <span
+                class="material-symbols-outlined text-primary-fixed"
+                style="font-size: 28px"
+                >forum</span
+              >
+              <div>
+                <div class="font-label-mono text-label-mono text-on-surface">
+                  DISCORD NODE
+                </div>
+                <div
+                  class="font-academic-metadata text-on-surface-variant"
+                  style="font-size: 11px"
+                >
+                  svu-discord.edu/support
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="glass-panel p-4 d-flex align-items-center gap-3">
+              <span
+                class="material-symbols-outlined text-secondary"
+                style="font-size: 28px"
+                >chat</span
+              >
+              <div>
+                <div class="font-label-mono text-label-mono text-on-surface">
+                  TELEGRAM BOT
+                </div>
+                <div
+                  class="font-academic-metadata text-on-surface-variant"
+                  style="font-size: 11px"
+                >
+                  @SVU_Support_Bot
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-4">
+            <div class="glass-panel p-4 d-flex align-items-center gap-3">
+              <span
+                class="material-symbols-outlined text-tertiary-fixed"
+                style="font-size: 28px"
+                >help_center</span
+              >
+              <div>
+                <div class="font-label-mono text-label-mono text-on-surface">
+                  KNOWLEDGE BASE
+                </div>
+                <div
+                  class="font-academic-metadata text-on-surface-variant"
+                  style="font-size: 11px"
+                >
+                  kb.svu.edu.sy
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dual-Purpose Scroll Button -->
+    <div
+      class="fixed-bottom d-flex justify-content-end pb-5 pe-4 pe-lg-5"
+      style="z-index: 40; pointer-events: none"
+    >
+      <button
+        id="scrollToggle"
+        class="scroll-btn glass-panel d-flex align-items-center justify-content-center rounded-circle border-0 p-0"
+        style="
+          width: 52px;
+          height: 52px;
+          pointer-events: auto;
+          box-shadow:
+            0 0 15px -3px rgba(0, 251, 251, 0.4),
+            0 0 15px -3px rgba(254, 0, 254, 0.4);
+          border: 1px solid rgba(131, 148, 147, 0.3);
+          cursor: pointer;
+        "
+      >
+        <span
+          id="scrollIcon"
+          class="material-symbols-outlined text-primary-fixed"
+          style="font-size: 28px"
+          >expand_less</span
+        >
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer
+      class="w-100 py-4 py-lg-5 px-margin-desktop d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 border-top border-outline-variant bg-surface-container-lowest mt-5"
+    >
+      <div class="text-center text-md-start">
+        <div class="font-label-mono text-label-mono text-tertiary-fixed mb-2">
+          SYRIAN VIRTUAL UNIVERSITY // ACADEMIC FUTURISM DIVISION
+        </div>
+        <div
+          class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline mb-2"
+        >
+          CLASS: <span class="text-tertiary-fixed">C1 • C2 • C6</span> // YEAR:
+          <span class="text-tertiary-fixed">2026</span> // ENROLLED:
+          <span class="text-tertiary-fixed">5</span>
+        </div>
+        <div
+          class="d-flex align-items-center gap-2 justify-content-center justify-content-md-start"
+        >
+          <div
+            class="rounded-circle bg-tertiary-fixed-dim"
+            style="width: 8px; height: 8px; animation: pulse 2s infinite"
+          ></div>
+          <span
+            class="font-academic-metadata text-tertiary-fixed-dim"
+            style="font-size: 10px"
+            >SYSTEM STATUS: LIVE // NODE: SVU-DAM-01 //
+            2026-10-24T14:32:00Z</span
+          >
+        </div>
+        <p
+          class="font-academic-metadata mb-0 text-outline opacity-50 mt-2"
+          style="font-size: 10px"
+        >
+          &copy; 2026 SYRIAN VIRTUAL UNIVERSITY. ALL RIGHTS RESERVED BY SYSTEM
+          CORE.
+        </p>
+      </div>
+      <div
+        class="d-flex flex-column align-items-center align-items-md-end gap-3"
+      >
+        <div class="d-flex gap-4 gap-lg-5 flex-wrap justify-content-center">
+          <a
+            class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline link-underline link-underline-opacity-0 link-offset-2 hover:text-tertiary-fixed-dim transition-colors text-decoration-none"
+            href="about.html"
+            >ABOUT US</a
+          >
+          <a
+            class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline link-underline link-underline-opacity-0 link-offset-2 hover:text-tertiary-fixed-dim transition-colors text-decoration-none"
+            href="contact.html"
+            >CONTACT US</a
+          >
+          <a
+            class="font-academic-metadata text-academic-metadata text-uppercase tracking-widest text-outline link-underline link-underline-opacity-0 link-offset-2 hover:text-tertiary-fixed-dim transition-colors text-decoration-none"
+            href="events.html"
+            >EVENTS</a
+          >
+        </div>
+        <div class="d-flex gap-3">
+          <a
+            class="text-outline link-underline link-underline-opacity-0 hover:text-primary-fixed transition-colors text-decoration-none"
+            href="#"
+            ><span class="material-symbols-outlined">share</span></a
+          >
+          <a
+            class="text-outline link-underline link-underline-opacity-0 hover:text-primary-fixed transition-colors text-decoration-none"
+            href="#"
+            ><span class="material-symbols-outlined">public</span></a
+          >
+          <a
+            class="text-outline link-underline link-underline-opacity-0 hover:text-primary-fixed transition-colors text-decoration-none"
+            href="#"
+            ><span class="material-symbols-outlined">hub</span></a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script
+      crossorigin="anonymous"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    ></script>
+    <script src="./assets/js/contact-js.js"></script>
+    <script></script>
+  </body>
+</html>
